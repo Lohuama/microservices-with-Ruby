@@ -1,0 +1,24 @@
+# criar um microservico ja com postgresql
+rails new category_service --api -T -d postgresql
+
+#entra na pasta 
+cd category_service
+
+#configura do database_yml
+
+#roda
+bundle install
+
+#cria o model
+rails g model Category name:string description:text
+
+#cria o banco e faz o migrate
+rails db:create db:migrate
+
+#cria o controller
+rails g controller Category index create show
+
+#configura confid/route.rb
+
+#configura app/controllers
+

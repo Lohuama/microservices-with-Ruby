@@ -14,6 +14,11 @@ class UsersController < ApplicationController
   def create
     user = User.new(user_params)
     if user.save
+      #publicando evento no kafka
+      Karafka.producer.produce_async(
+        topic: 'user_created',
+        payload: { id: user.id, name: user.name, email: user.email }.to_json
+      )
       render json: user, status: :created
     else
       render json: { errors: user.errors.full_messages }, status: :unprocessable_entity
